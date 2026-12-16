@@ -1,0 +1,78 @@
+{
+  "name": "Solicitudes_Internas_Estudio_Rivas",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Solicitudes internas del Estudio Rivas",
+        "formDescription": "Pide insumos, vacaciones o equipos.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Nombre",
+              "fieldType": "text",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Tipo",
+              "fieldType": "dropdown",
+              "requiredField": true,
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Insumos"
+                  },
+                  {
+                    "option": "Vacaciones"
+                  },
+                  {
+                    "option": "Equipos"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Detalle",
+              "fieldType": "textarea",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Urgente",
+              "fieldType": "dropdown",
+              "requiredField": true,
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Sí"
+                  },
+                  {
+                    "option": "No"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "c1a5b4c3-0001-4d5e-8f90-000000000101",
+      "name": "Nueva solicitud",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.5,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "c1a5b4c3-8754-4d5e-8f90-736f6c696301"
+    }
+  ],
+  "connections": {},
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Argentina/Buenos_Aires"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true
+  }
+}
