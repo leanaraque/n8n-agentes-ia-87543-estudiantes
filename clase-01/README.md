@@ -29,7 +29,7 @@ Tomás y Valeria le piden cosas a Carolina (tóner, vacaciones, una notebook) po
 | ¿Qué hay que decidir? | ¿Es urgente? | `¿Es urgente?` (If) |
 | ¿Qué pasa al final? | Cada pedido sigue su camino | `Pedido urgente` (salida true) y `Pedido normal` (salida false), dos nodos No Operation |
 
-**El formulario**, campo por campo (los cuatro con **Required Field** activado):
+**El formulario**, campo por campo (los cuatro con el interruptor **Required Field** activado):
 
 | Label | Element Type | Opciones |
 |---|---|---|
@@ -53,9 +53,9 @@ Con **Execute workflow** se abre el formulario de prueba. Envía estos dos pedid
 | Tomás Ferreyra · Insumos · "Se terminó el tóner de la impresora y mañana a primera hora hay que imprimir las declaraciones juradas de tres clientes." | Sí | true | `Pedido urgente` |
 | Valeria Méndez · Vacaciones · "Pido vacaciones del 4 al 8 de enero. Dejo respondidas las consultas de esa semana." | No | false | `Pedido normal` |
 
-## Tu respaldo: Download
+## Tu respaldo: Export JSON
 
-Al final de cada clase: menú de tres puntos del workflow > **Download**. Guarda el archivo en `Documentos\Estudio Rivas`. Tu cuenta 1 vence el **jueves 31/12**: con este archivo recuperas tu trabajo en la cuenta 2 (**...** > **Import from File**).
+Al final de cada clase: menú de tres puntos del workflow > **Export JSON**. Guarda el archivo en `Documentos\Estudio Rivas`. Tu cuenta 1 vence el **jueves 31/12**: con este archivo recuperas tu trabajo en la cuenta 2 (**...** > **Import** > **From file**).
 
 ## Los respaldos (solo si te perdiste)
 

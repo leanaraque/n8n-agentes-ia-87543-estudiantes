@@ -50,7 +50,7 @@ Si tu Gmail es `ana.perez@gmail.com`, la cuenta 1 es `ana.perez+n8n1@gmail.com`.
 
 ### Exporta al final de cada clase
 
-Al final de cada clase descargas tu workflow: en el workflow abierto, menú **...** > **Download**, y lo guardas en `Documentos\Estudio Rivas`. Cuando una cuenta vence, entras a la siguiente y lo vuelves a importar con **...** > **Import from File** ([documentación](https://docs.n8n.io/workflows/export-import/)).
+Al final de cada clase descargas tu workflow: en el workflow abierto, menú **...** > **Export JSON**, y lo guardas en `Documentos\Estudio Rivas`. Cuando una cuenta vence, entras a la siguiente y lo vuelves a importar con **...** > **Import** > **From file** ([documentación](https://docs.n8n.io/workflows/export-import/)).
 
 ## Cómo importar un workflow de este repositorio
 
