@@ -10,6 +10,7 @@ Durante el curso trabajamos con el **Estudio Rivas**, una consultora contable y 
 |---|---|---|---|
 | 1 | Jue 17/12 | Los pedidos del estudio: tu primer workflow (formulario de n8n e IF) | [clase-01](clase-01/) |
 | 2 | Mar 22/12 | La planilla de pendientes (Google Sheets, Schedule Trigger, Filter y Summarize) | [clase-02](clase-02/) |
+| 3 | Mar 29/12 | La IA decide la prioridad (AI Agent con Groq, prompt, temperatura y ficha) | [clase-03](clase-03/) |
 
 Todas las clases son de 11:00 a 13:00 (hora de Buenos Aires). La tabla se completa con cada clase.
 

@@ -1,0 +1,442 @@
+{
+  "name": "Solicitudes_Internas_Estudio_Rivas",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Solicitudes internas del Estudio Rivas",
+        "formDescription": "Pide insumos, vacaciones o equipos.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Nombre",
+              "fieldType": "text",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Tipo",
+              "fieldType": "dropdown",
+              "requiredField": true,
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Insumos"
+                  },
+                  {
+                    "option": "Vacaciones"
+                  },
+                  {
+                    "option": "Equipos"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Detalle",
+              "fieldType": "textarea",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Urgente",
+              "fieldType": "dropdown",
+              "requiredField": true,
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Sí"
+                  },
+                  {
+                    "option": "No"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "c1a5b4c3-0001-4d5e-8f90-000000000101",
+      "name": "Nueva solicitud",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.5,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "c1a5b4c3-8754-4d5e-8f90-736f6c696301"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Eres el asistente de Carolina Rivas, socia de un estudio contable.\nTu tarea: leer un pedido interno del estudio y decidir su prioridad.\nAlta: no puede esperar a mañana o pone en riesgo un vencimiento.\nMedia: hay que resolverlo esta semana.\nBaja: puede esperar más de una semana.\nResponde la prioridad (Alta, Media o Baja) y el motivo, en una frase corta.\n\nPedido: {{ $json.Detalle }}",
+        "options": {},
+        "hasOutputParser": true
+      },
+      "id": "c3a5b4c3-0001-4d5e-8f90-000000000301",
+      "name": "Decidir prioridad",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        280,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-20b",
+        "options": {
+          "temperature": 0.1
+        }
+      },
+      "id": "c3a5b4c3-0002-4d5e-8f90-000000000302",
+      "name": "Groq Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        220,
+        220
+      ],
+      "credentials": {
+        "groqApi": {
+          "id": "",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"prioridad\": \"Media\",\n  \"motivo\": \"Hay que resolverlo esta semana\"\n}"
+      },
+      "id": "c3a5b4c3-0003-4d5e-8f90-000000000303",
+      "name": "Structured Output Parser",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        400,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Fecha": "={{ $('Nueva solicitud').item.json.submittedAt }}",
+            "Nombre": "={{ $('Nueva solicitud').item.json.Nombre }}",
+            "Tipo": "={{ $('Nueva solicitud').item.json.Tipo }}",
+            "Detalle": "={{ $('Nueva solicitud').item.json.Detalle }}",
+            "Urgente": "={{ $('Nueva solicitud').item.json.Urgente }}",
+            "Estado": "Pendiente",
+            "Prioridad": "={{ $json.output.prioridad }}",
+            "Motivo": "={{ $json.output.motivo }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Fecha",
+              "displayName": "Fecha",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Nombre",
+              "displayName": "Nombre",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Tipo",
+              "displayName": "Tipo",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Detalle",
+              "displayName": "Detalle",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Urgente",
+              "displayName": "Urgente",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Estado",
+              "displayName": "Estado",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Prioridad",
+              "displayName": "Prioridad",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Motivo",
+              "displayName": "Motivo",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "c3a5b4c3-0004-4d5e-8f90-000000000304",
+      "name": "Registrar solicitud",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        620,
+        0
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "u1",
+              "leftValue": "={{ $json.Urgente }}",
+              "rightValue": "Sí",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "c1a5b4c3-0002-4d5e-8f90-000000000102",
+      "name": "¿Es urgente?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        0
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "c1a5b4c3-0003-4d5e-8f90-000000000103",
+      "name": "Pedido urgente",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1140,
+        -100
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "c1a5b4c3-0004-4d5e-8f90-000000000104",
+      "name": "Pedido normal",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1140,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Qué lo inicia\nAlguien del estudio completa el formulario: nombre, tipo, detalle y si es urgente.",
+        "height": 220,
+        "width": 240,
+        "color": 4
+      },
+      "id": "c3a5b4c3-9001-4d5e-8f90-000000003991",
+      "name": "Nota 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -20,
+        -400
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## La IA decide la prioridad\nEl agente lee el detalle con un prompt en partes: rol, tarea y formato. Responde una ficha: prioridad (Alta, Media o Baja) y motivo. El modelo está en Groq.",
+        "height": 220,
+        "width": 240,
+        "color": 4
+      },
+      "id": "c3a5b4c3-9002-4d5e-8f90-000000003992",
+      "name": "Nota 2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        260,
+        -400
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Todo queda anotado\nLos datos del formulario se arrastran desde Nueva solicitud; la prioridad y el motivo, desde lo que devuelve el agente.",
+        "height": 220,
+        "width": 240,
+        "color": 4
+      },
+      "id": "c3a5b4c3-9003-4d5e-8f90-000000003993",
+      "name": "Nota 3",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        600,
+        -400
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Qué hay que decidir\n¿Es urgente? Sigue leyendo lo que marcó la persona en el formulario.",
+        "height": 220,
+        "width": 240,
+        "color": 4
+      },
+      "id": "c3a5b4c3-9004-4d5e-8f90-000000003994",
+      "name": "Nota 4",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        860,
+        -400
+      ]
+    }
+  ],
+  "connections": {
+    "Nueva solicitud": {
+      "main": [
+        [
+          {
+            "node": "Decidir prioridad",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Decidir prioridad",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Decidir prioridad": {
+      "main": [
+        [
+          {
+            "node": "Registrar solicitud",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Registrar solicitud": {
+      "main": [
+        [
+          {
+            "node": "¿Es urgente?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Es urgente?": {
+      "main": [
+        [
+          {
+            "node": "Pedido urgente",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Pedido normal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Decidir prioridad",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Argentina/Buenos_Aires"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true
+  }
+}
